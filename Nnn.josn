@@ -1,0 +1,81 @@
+
+[
+  {
+    "id": "P001",
+    "title": "Car Not Starting",
+    "category": "Starting System",
+    "symptoms": [
+      "Engine does not start",
+      "Starter clicks but engine does not start",
+      "Starter remains silent",
+      "Engine cranks but does not start",
+      "Dashboard lights appear dim or normal"
+    ],
+    "possible_causes": [
+      "Weak or discharged battery",
+      "Battery terminal or connection issue",
+      "Starter system fault",
+      "Fuel system fault",
+      "Ignition system fault",
+      "Sensor or ECU related issue",
+      "Immobilizer or security system issue"
+    ],
+    "diagnostic_steps": [
+      {
+        "step": 1,
+        "title": "Observe Dashboard",
+        "detail": "Observe dashboard warning lights and note whether they appear dim or normal.",
+        "outcomes": ["Normal", "Abnormal", "Unknown"]
+      },
+      {
+        "step": 2,
+        "title": "Identify Starting Symptom",
+        "detail": "Record whether the starter cranks, clicks, or remains silent.",
+        "outcomes": ["Cranks", "Clicking", "Silent", "Unknown"]
+      },
+      {
+        "step": 3,
+        "title": "Battery Assessment",
+        "detail": "Battery condition and connections should be assessed using suitable equipment and manufacturer-approved procedures.",
+        "outcomes": ["Pass", "Fail", "Unknown"]
+      },
+      {
+        "step": 4,
+        "title": "Scan Fault Codes",
+        "detail": "Use a compatible diagnostic scanner and record all relevant fault codes.",
+        "outcomes": ["Codes Found", "No Codes", "Not Checked"]
+      },
+      {
+        "step": 5,
+        "title": "Professional System Diagnosis",
+        "detail": "Have the starter, fuel and ignition systems assessed using vehicle-specific service information.",
+        "outcomes": ["Reviewed", "Not Reviewed"]
+      },
+      {
+        "step": 6,
+        "title": "Review Security and ECU",
+        "detail": "Consult manufacturer service information. Never bypass immobilizers or safety interlocks.",
+        "outcomes": ["Reviewed", "Not Reviewed"]
+      }
+    ],
+    "solutions_reference": [
+      "Identify and confirm the actual cause before replacing any component.",
+      "Follow the vehicle manufacturer's repair procedure.",
+      "Recheck the system after professional repair."
+    ],
+    "tools_required": [
+      "Compatible OBD diagnostic scanner",
+      "Suitable battery assessment equipment",
+      "Vehicle-specific service manual"
+    ],
+    "safety_notes": [
+      "Do not inspect or test near fuel leaks or suspected fuel vapours.",
+      "Do not bypass immobilizers or safety interlocks.",
+      "High-risk electrical and fuel-system work must be handled by a qualified technician."
+    ],
+    "related_codes": [],
+    "related_diagrams": [],
+    "verified": false,
+    "sources": []
+  }
+]
