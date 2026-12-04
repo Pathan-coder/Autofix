@@ -78,4 +78,97 @@
     "verified": false,
     "sources": []
   }
+
+
+{
+  "id": "P002",
+  "title": "Engine Overheating",
+  "category": "Cooling System",
+  "symptoms": [
+    "Engine temperature rises above normal",
+    "Temperature warning light turns on",
+    "Steam or coolant vapour appears",
+    "Coolant level becomes low",
+    "Engine performance decreases",
+    "Heating or cooling performance becomes abnormal"
+  ],
+  "possible_causes": [
+    "Low coolant level",
+    "Coolant leakage",
+    "Radiator blockage",
+    "Radiator fan malfunction",
+    "Thermostat malfunction",
+    "Water pump fault",
+    "Radiator cap problem",
+    "Cooling system air pocket",
+    "Head gasket damage"
+  ],
+  "diagnostic_steps": [
+    {
+      "step": 1,
+      "title": "Check Temperature Warning",
+      "detail": "Observe the temperature gauge and warning indicators.",
+      "outcomes": ["Normal", "High Temperature", "Warning Light", "Unknown"]
+    },
+    {
+      "step": 2,
+      "title": "Check Coolant Condition",
+      "detail": "After the engine has completely cooled, have coolant level and visible condition checked.",
+      "outcomes": ["Normal", "Low Level", "Discoloured", "Unknown"]
+    },
+    {
+      "step": 3,
+      "title": "Inspect for Coolant Leakage",
+      "detail": "A qualified technician should inspect the cooling system for external leakage.",
+      "outcomes": ["Leak Found", "No Leak Found", "Not Checked"]
+    },
+    {
+      "step": 4,
+      "title": "Cooling Fan Assessment",
+      "detail": "Have fan operation and its control circuit checked using the vehicle-specific procedure.",
+      "outcomes": ["Working", "Not Working", "Unknown"]
+    },
+    {
+      "step": 5,
+      "title": "Thermostat and Water Pump Assessment",
+      "detail": "Check thermostat operation and water pump condition using approved service procedures.",
+      "outcomes": ["Normal", "Fault Detected", "Not Checked"]
+    },
+    {
+      "step": 6,
+      "title": "Cooling System Pressure Test",
+      "detail": "A qualified technician should perform the appropriate cooling system pressure test.",
+      "outcomes": ["Pass", "Fail", "Not Tested"]
+    },
+    {
+      "step": 7,
+      "title": "Check Related Fault Codes",
+      "detail": "Scan the vehicle ECU and record relevant cooling system fault codes.",
+      "outcomes": ["Codes Found", "No Codes", "Not Checked"]
+    }
+  ],
+  "solutions_reference": [
+    "Repair confirmed coolant leaks using approved replacement parts.",
+    "Replace faulty cooling system components according to manufacturer specifications.",
+    "Use the correct coolant specification for the vehicle.",
+    "Investigate possible head gasket damage if supporting evidence exists."
+  ],
+  "tools_required": [
+    "Compatible OBD diagnostic scanner",
+    "Cooling system pressure tester",
+    "Coolant inspection equipment",
+    "Vehicle-specific service manual"
+  ],
+  "safety_notes": [
+    "Stop driving if the engine overheats.",
+    "Never open a radiator cap or coolant reservoir while hot or pressurised.",
+    "Allow the engine to cool completely before inspection.",
+    "Never pour cold coolant into an overheated engine.",
+    "Do not continue driving when a serious overheating warning is present."
+  ],
+  "related_codes": [],
+  "related_diagrams": [],
+  "verified": false,
+  "sources": []
+}
 ]
