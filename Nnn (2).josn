@@ -1,0 +1,924 @@
+[
+  {
+    "id": "P001",
+    "title": "Car Start Nahi Ho Rahi",
+    "category": "Starting System",
+    "symptoms": [
+      "Engine start nahi hota",
+      "Self tik tik karta hai",
+      "Self bilkul chup",
+      "Self ghoomta hai par start nahi",
+      "Dashboard light dheemi"
+    ],
+    "possible_causes": [
+      "Weak battery",
+      "Terminal ya earth dheela",
+      "Starter fault",
+      "Fuel system fault",
+      "Glow plug fault",
+      "Sensor ya ECU",
+      "Immobilizer"
+    ],
+    "diagnostic_steps": [
+      {
+        "step": 1,
+        "title": "Self check",
+        "detail": "Chaabi ghumakar self (starter) ki awaaz suno.",
+        "outcomes": [
+          "Ghoomta hai",
+          "Tik tik",
+          "Chup"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "Terminal check",
+        "detail": "Engine band karke battery terminal aur earth dekho.",
+        "outcomes": [
+          "Theek",
+          "Dheela/Ganda"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "Battery test",
+        "detail": "Voltage naapo aur load test karo.",
+        "outcomes": [
+          "Pass",
+          "Fail"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "Diesel aur filter",
+        "detail": "Diesel level, filter, leak aur line me hawa dekho.",
+        "outcomes": [
+          "Theek",
+          "Kharabi mili"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "Code scan",
+        "detail": "OBD scanner se code padho.",
+        "outcomes": [
+          "Code mila",
+          "Code nahi"
+        ]
+      }
+    ],
+    "check_flow": [
+      {
+        "step": 1,
+        "sawal": "Self engine ko ghuma raha hai?",
+        "haan": {
+          "action": "Fuel side check karo.",
+          "next": 4
+        },
+        "nahi": {
+          "action": "Battery side check karo.",
+          "next": 2
+        }
+      },
+      {
+        "step": 2,
+        "sawal": "Terminal dheele ya gande hain?",
+        "haan": {
+          "action": "Saaf karke kaso, phir dobara start karo. Na ho to agla step.",
+          "next": 3
+        },
+        "nahi": {
+          "action": "Battery voltage naapo.",
+          "next": 3
+        }
+      },
+      {
+        "step": 3,
+        "sawal": "Battery test fail hai?",
+        "haan": {
+          "action": "Charge karke dobara test karo. Fir bhi fail ho tabhi badlo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Starter circuit check karo (problem P007).",
+          "next": null
+        }
+      },
+      {
+        "step": 4,
+        "sawal": "Diesel supply me kharabi mili?",
+        "haan": {
+          "action": "Kharabi theek karo aur hawa nikalo. Filter jam confirm ho to badlo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Fault code padho.",
+          "next": 5
+        }
+      },
+      {
+        "step": 5,
+        "sawal": "Koi code mila?",
+        "haan": {
+          "action": "Code ke circuit ko service manual se test karo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Glow plug, fuel pressure aur immobilizer light trained mechanic se check karao.",
+          "next": null
+        }
+      }
+    ],
+    "solutions_reference": [
+      "Pehle test se kharabi confirm karo, phir part badlo.",
+      "Company ke service manual ka tareeka follow karo.",
+      "Repair ke baad dobara jaanch karo."
+    ],
+    "tools_required": [
+      "OBD scanner",
+      "Multimeter",
+      "Battery tester",
+      "Service manual"
+    ],
+    "safety_notes": [
+      "Fuel leak ke paas testing mat karo.",
+      "Immobilizer ya safety switch bypass mat karo.",
+      "High risk electrical aur fuel kaam trained technician kare."
+    ],
+    "related_codes": [],
+    "related_diagrams": [],
+    "compatibility": [],
+    "verified": false,
+    "sources": []
+  },
+  {
+    "id": "P002",
+    "title": "Engine Garam Ho Raha Hai",
+    "category": "Cooling System",
+    "symptoms": [
+      "Temperature upar",
+      "Warning light",
+      "Bhaap nikalna",
+      "Coolant kam hona",
+      "Power kam"
+    ],
+    "possible_causes": [
+      "Coolant kam ya leak",
+      "Radiator jam",
+      "Fan band",
+      "Thermostat kharab",
+      "Water pump fault",
+      "Radiator cap",
+      "Line me hawa",
+      "Head gasket"
+    ],
+    "diagnostic_steps": [
+      {
+        "step": 1,
+        "title": "Coolant level",
+        "detail": "Engine poora thanda hone par coolant dekho.",
+        "outcomes": [
+          "Theek",
+          "Kam"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "Radiator fan",
+        "detail": "Engine garam hone par fan dekho.",
+        "outcomes": [
+          "Chalta hai",
+          "Band"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "Thermostat, pump, radiator",
+        "detail": "Flow, thermostat, water pump, radiator blockage aur head gasket test karo.",
+        "outcomes": [
+          "Theek",
+          "Kharabi mili"
+        ]
+      }
+    ],
+    "check_flow": [
+      {
+        "step": 1,
+        "sawal": "Coolant kam hai?",
+        "haan": {
+          "action": "Pressure test se leak dhoondho, leak theek karke sahi coolant bharo.",
+          "next": 2
+        },
+        "nahi": {
+          "action": "Fan check karo.",
+          "next": 2
+        }
+      },
+      {
+        "step": 2,
+        "sawal": "Radiator fan chal raha hai?",
+        "haan": {
+          "action": "Thermostat aur pump check karo.",
+          "next": 3
+        },
+        "nahi": {
+          "action": "Fuse, relay, wiring, phir fan motor test karo. Jo fail ho wahi badlo.",
+          "next": null
+        }
+      },
+      {
+        "step": 3,
+        "sawal": "Kisi part me kharabi confirm hui?",
+        "haan": {
+          "action": "Confirm hue part ko manual ke hisaab se theek karo ya badlo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Fault code aur temperature sensor reading check karo.",
+          "next": null
+        }
+      }
+    ],
+    "solutions_reference": [
+      "Pehle test se kharabi confirm karo, phir part badlo.",
+      "Company ke service manual ka tareeka follow karo.",
+      "Repair ke baad dobara jaanch karo."
+    ],
+    "tools_required": [
+      "OBD scanner",
+      "Cooling pressure tester",
+      "Service manual"
+    ],
+    "safety_notes": [
+      "Engine garam ho to gaadi rok do.",
+      "Garam engine par radiator cap mat kholo.",
+      "Garam engine me thanda coolant mat daalo."
+    ],
+    "related_codes": [],
+    "related_diagrams": [],
+    "compatibility": [],
+    "verified": false,
+    "sources": []
+  },
+  {
+    "id": "P003",
+    "title": "Battery Charge Nahi Ho Rahi",
+    "category": "Charging System",
+    "symptoms": [
+      "Battery light jalti rehti hai",
+      "Headlight dheemi",
+      "Battery baar baar down"
+    ],
+    "possible_causes": [
+      "Belt dheeli ya tooti",
+      "Alternator kharab",
+      "Wiring ya fuse fault",
+      "Purani battery"
+    ],
+    "diagnostic_steps": [
+      {
+        "step": 1,
+        "title": "Belt check",
+        "detail": "Engine band karke belt dekho.",
+        "outcomes": [
+          "Theek",
+          "Dheeli/Tooti"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "Charging voltage",
+        "detail": "Engine chalu karke battery par voltage naapo. Sahi range manual se milao (aksar 13.5-14.5V).",
+        "outcomes": [
+          "Sahi",
+          "Galat"
+        ]
+      }
+    ],
+    "check_flow": [
+      {
+        "step": 1,
+        "sawal": "Belt dheeli ya tooti hai?",
+        "haan": {
+          "action": "Tension theek karo. Tooti ya ghisi ho to badlo, phir voltage naapo.",
+          "next": 2
+        },
+        "nahi": {
+          "action": "Charging voltage naapo.",
+          "next": 2
+        }
+      },
+      {
+        "step": 2,
+        "sawal": "Voltage sahi range me hai?",
+        "haan": {
+          "action": "Battery load test karo. Fail ho tabhi badlo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Fuse, wiring aur earth test karo, phir alternator test. Test fail ho tabhi alternator repair ya badlo.",
+          "next": null
+        }
+      }
+    ],
+    "solutions_reference": [
+      "Pehle test se kharabi confirm karo, phir part badlo.",
+      "Company ke service manual ka tareeka follow karo.",
+      "Repair ke baad dobara jaanch karo."
+    ],
+    "tools_required": [
+      "Multimeter",
+      "Battery tester"
+    ],
+    "safety_notes": [
+      "Chalti belt aur fan se haath door rakho.",
+      "Battery ke paas chingari na hone do."
+    ],
+    "related_codes": [],
+    "related_diagrams": [],
+    "compatibility": [],
+    "verified": false,
+    "sources": []
+  },
+  {
+    "id": "P004",
+    "title": "Diesel Engine Se Dhuan",
+    "category": "Engine and Emission System",
+    "symptoms": [
+      "Kaala dhuan",
+      "Safed dhuan",
+      "Neela dhuan"
+    ],
+    "possible_causes": [
+      "Hawa kam ya injector fault",
+      "Bina jala diesel ya coolant",
+      "Engine oil jalna"
+    ],
+    "diagnostic_steps": [
+      {
+        "step": 1,
+        "title": "Kaala dhuan",
+        "detail": "Dhuan kab aur kis rang ka hai, note karo.",
+        "outcomes": [
+          "Kaala",
+          "Dusra rang"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "Safed ya neela",
+        "detail": "Engine thanda karke oil aur coolant level dekho.",
+        "outcomes": [
+          "Safed",
+          "Neela"
+        ]
+      }
+    ],
+    "check_flow": [
+      {
+        "step": 1,
+        "sawal": "Dhuan kaala hai?",
+        "haan": {
+          "action": "Air filter, turbo pipe, EGR aur injector test karo. Jo fail ho wahi theek karo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Safed ya neela pehchano.",
+          "next": 2
+        }
+      },
+      {
+        "step": 2,
+        "sawal": "Dhuan safed hai?",
+        "haan": {
+          "action": "Glow plug, coolant loss aur injector test karo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Agar neela hai to turbo seal aur compression test karo.",
+          "next": null
+        }
+      }
+    ],
+    "solutions_reference": [
+      "Pehle test se kharabi confirm karo, phir part badlo.",
+      "Company ke service manual ka tareeka follow karo.",
+      "Repair ke baad dobara jaanch karo."
+    ],
+    "tools_required": [
+      "OBD scanner",
+      "Service manual"
+    ],
+    "safety_notes": [
+      "Engine khuli hawa me chalao.",
+      "Chalte engine par diesel ki high pressure line mat kholo."
+    ],
+    "related_codes": [
+      "P0101",
+      "P0401"
+    ],
+    "related_diagrams": [],
+    "compatibility": [],
+    "verified": false,
+    "sources": []
+  },
+  {
+    "id": "P005",
+    "title": "Pickup Kam Hai",
+    "category": "Engine Performance",
+    "symptoms": [
+      "Gaadi dheere speed pakadti hai",
+      "Chadhai par taakat kam",
+      "Limp mode"
+    ],
+    "possible_causes": [
+      "Air ya fuel filter jam",
+      "Turbo pipe leak",
+      "Fuel pressure kam",
+      "Sensor fault"
+    ],
+    "diagnostic_steps": [
+      {
+        "step": 1,
+        "title": "Filter check",
+        "detail": "Air aur fuel filter dekho.",
+        "outcomes": [
+          "Saaf",
+          "Jam"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "Turbo pipe",
+        "detail": "Pipe aur clamp dekho, boost leak test karo.",
+        "outcomes": [
+          "Theek",
+          "Leak"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "Scanner",
+        "detail": "Fuel pressure, air flow aur boost reading manual se milao.",
+        "outcomes": [
+          "Normal",
+          "Abnormal"
+        ]
+      }
+    ],
+    "check_flow": [
+      {
+        "step": 1,
+        "sawal": "Filter jam hai?",
+        "haan": {
+          "action": "Filter badlo aur road test karo. Pickup theek na ho to agla step.",
+          "next": 2
+        },
+        "nahi": {
+          "action": "Turbo pipe check karo.",
+          "next": 2
+        }
+      },
+      {
+        "step": 2,
+        "sawal": "Boost leak mila?",
+        "haan": {
+          "action": "Clamp kaso ya phati pipe badlo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Code aur live data dekho.",
+          "next": 3
+        }
+      },
+      {
+        "step": 3,
+        "sawal": "Koi reading galat hai?",
+        "haan": {
+          "action": "Us system ki wiring aur part test karo, confirm hone par hi badlo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Clutch slip (P009) aur exhaust blockage check karo.",
+          "next": null
+        }
+      }
+    ],
+    "solutions_reference": [
+      "Pehle test se kharabi confirm karo, phir part badlo.",
+      "Company ke service manual ka tareeka follow karo.",
+      "Repair ke baad dobara jaanch karo."
+    ],
+    "tools_required": [
+      "OBD scanner",
+      "Service manual"
+    ],
+    "safety_notes": [
+      "High pressure fuel system ka kaam trained mechanic kare."
+    ],
+    "related_codes": [
+      "P0087",
+      "P0101"
+    ],
+    "related_diagrams": [],
+    "compatibility": [],
+    "verified": false,
+    "sources": []
+  },
+  {
+    "id": "P006",
+    "title": "Engine Band Ho Jata Hai",
+    "category": "Engine Performance",
+    "symptoms": [
+      "Idle par band",
+      "Chalte chalte band"
+    ],
+    "possible_causes": [
+      "Fuel supply rukna",
+      "Fuel line me hawa",
+      "Sensor ya wiring fault"
+    ],
+    "diagnostic_steps": [
+      {
+        "step": 1,
+        "title": "Code scan",
+        "detail": "Stored aur pending code padho.",
+        "outcomes": [
+          "Code mila",
+          "Code nahi"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "Fuel aur wiring",
+        "detail": "Filter, leak, hawa, connector aur earth dekho.",
+        "outcomes": [
+          "Theek",
+          "Kharabi mili"
+        ]
+      }
+    ],
+    "check_flow": [
+      {
+        "step": 1,
+        "sawal": "Koi code mila?",
+        "haan": {
+          "action": "Code ka sensor aur wiring test karo, confirm hone par hi part badlo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Fuel aur wiring check karo.",
+          "next": 2
+        }
+      },
+      {
+        "step": 2,
+        "sawal": "Kharabi mili?",
+        "haan": {
+          "action": "Kharabi theek karke road test karo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Band hone ke waqt ka live data record karo.",
+          "next": null
+        }
+      }
+    ],
+    "solutions_reference": [
+      "Pehle test se kharabi confirm karo, phir part badlo.",
+      "Company ke service manual ka tareeka follow karo.",
+      "Repair ke baad dobara jaanch karo."
+    ],
+    "tools_required": [
+      "OBD scanner",
+      "Multimeter"
+    ],
+    "safety_notes": [
+      "Theek hone tak gaadi mat chalao.",
+      "Fuel leak ke paas testing mat karo."
+    ],
+    "related_codes": [
+      "P0087"
+    ],
+    "related_diagrams": [],
+    "compatibility": [],
+    "verified": false,
+    "sources": []
+  },
+  {
+    "id": "P007",
+    "title": "Starter Motor Nahi Ghoom Rahi",
+    "category": "Starting System",
+    "symptoms": [
+      "Koi awaaz nahi",
+      "Sirf tik tik",
+      "Engine bahut dheere ghoomta hai"
+    ],
+    "possible_causes": [
+      "Weak battery",
+      "Dheela terminal ya earth",
+      "Fuse ya relay",
+      "Starter motor fault"
+    ],
+    "diagnostic_steps": [
+      {
+        "step": 1,
+        "title": "Battery aur terminal",
+        "detail": "Battery test karo, terminal aur earth dekho.",
+        "outcomes": [
+          "Theek",
+          "Kharabi"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "Starter current",
+        "detail": "Start karte waqt starter aur solenoid par voltage naapo.",
+        "outcomes": [
+          "Pahunchta hai",
+          "Nahi"
+        ]
+      }
+    ],
+    "check_flow": [
+      {
+        "step": 1,
+        "sawal": "Battery aur terminal theek hain?",
+        "haan": {
+          "action": "Starter tak current naapo.",
+          "next": 2
+        },
+        "nahi": {
+          "action": "Terminal saaf karo, battery charge karo. Test fail ho tabhi badlo.",
+          "next": null
+        }
+      },
+      {
+        "step": 2,
+        "sawal": "Starter tak sahi current pahunchta hai?",
+        "haan": {
+          "action": "Earth test karo. Earth theek ho aur starter test fail ho to repair ya badlo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Fuse, relay, ignition switch aur gear/clutch switch test karo.",
+          "next": null
+        }
+      }
+    ],
+    "solutions_reference": [
+      "Pehle test se kharabi confirm karo, phir part badlo.",
+      "Company ke service manual ka tareeka follow karo.",
+      "Repair ke baad dobara jaanch karo."
+    ],
+    "tools_required": [
+      "Multimeter",
+      "Wiring diagram"
+    ],
+    "safety_notes": [
+      "Gear neutral aur handbrake lagao.",
+      "Safety switch bypass mat karo."
+    ],
+    "related_codes": [],
+    "related_diagrams": [],
+    "compatibility": [],
+    "verified": false,
+    "sources": []
+  },
+  {
+    "id": "P008",
+    "title": "Brake Problem",
+    "category": "Braking System",
+    "symptoms": [
+      "Pedal naram",
+      "Ghisne ki awaaz",
+      "Brake lagane par gaadi ek taraf khinchti hai"
+    ],
+    "possible_causes": [
+      "Ghise pad",
+      "Fluid leak",
+      "Line me hawa",
+      "Caliper jam"
+    ],
+    "diagnostic_steps": [
+      {
+        "step": 1,
+        "title": "Brake fluid",
+        "detail": "Fluid level aur leak dekho.",
+        "outcomes": [
+          "Theek",
+          "Kam/Leak"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "Pad, disc, caliper",
+        "detail": "Ghisav naapo aur caliper ki movement dekho.",
+        "outcomes": [
+          "Theek",
+          "Ghisa/Jam"
+        ]
+      }
+    ],
+    "check_flow": [
+      {
+        "step": 1,
+        "sawal": "Fluid kam hai ya leak hai?",
+        "haan": {
+          "action": "Leak ki jagah dhoondh kar theek karo, fluid bharo aur bleeding karo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Pad aur disc check karo.",
+          "next": 2
+        }
+      },
+      {
+        "step": 2,
+        "sawal": "Ghisav limit se zyada ya caliper jam hai?",
+        "haan": {
+          "action": "Confirm hua part theek karo ya badlo. Pad jodi me badlo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Line me hawa aur master cylinder test karo.",
+          "next": null
+        }
+      }
+    ],
+    "solutions_reference": [
+      "Pehle test se kharabi confirm karo, phir part badlo.",
+      "Company ke service manual ka tareeka follow karo.",
+      "Repair ke baad dobara jaanch karo."
+    ],
+    "tools_required": [
+      "Jack aur stand",
+      "Bleeding kit"
+    ],
+    "safety_notes": [
+      "Brake kharab ho to gaadi mat chalao.",
+      "Sirf jack ke sahare gaadi ke neeche mat jao."
+    ],
+    "related_codes": [],
+    "related_diagrams": [],
+    "compatibility": [],
+    "verified": false,
+    "sources": []
+  },
+  {
+    "id": "P009",
+    "title": "Clutch Slip Ya Hard",
+    "category": "Transmission System",
+    "symptoms": [
+      "RPM badhta hai par speed nahi",
+      "Pedal hard",
+      "Jalne ki smell"
+    ],
+    "possible_causes": [
+      "Ghisi clutch plate",
+      "Cable ya hydraulic fault"
+    ],
+    "diagnostic_steps": [
+      {
+        "step": 1,
+        "title": "Pedal feel",
+        "detail": "Pedal ka dabav aur free play dekho.",
+        "outcomes": [
+          "Normal",
+          "Hard"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "Slip test",
+        "detail": "Khuli jagah me trained mechanic slip test kare.",
+        "outcomes": [
+          "Slip nahi",
+          "Slip"
+        ]
+      }
+    ],
+    "check_flow": [
+      {
+        "step": 1,
+        "sawal": "Pedal hard hai?",
+        "haan": {
+          "action": "Cable ya hydraulic test karo. Ye theek hon to pressure plate check karao.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Slip check karo.",
+          "next": 2
+        }
+      },
+      {
+        "step": 2,
+        "sawal": "Clutch slip confirm hua?",
+        "haan": {
+          "action": "Pehle adjustment aur oil leak dekho, phir clutch kit kholkar check karke badlo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Gear aur linkage check karo.",
+          "next": null
+        }
+      }
+    ],
+    "solutions_reference": [
+      "Pehle test se kharabi confirm karo, phir part badlo.",
+      "Company ke service manual ka tareeka follow karo.",
+      "Repair ke baad dobara jaanch karo."
+    ],
+    "tools_required": [
+      "Clutch tools",
+      "Service manual"
+    ],
+    "safety_notes": [
+      "Test khuli aur khaali jagah me karo."
+    ],
+    "related_codes": [],
+    "related_diagrams": [],
+    "compatibility": [],
+    "verified": false,
+    "sources": []
+  },
+  {
+    "id": "P010",
+    "title": "AC Thanda Nahi Kar Raha",
+    "category": "Air Conditioning System",
+    "symptoms": [
+      "Garam hawa",
+      "Kam hawa",
+      "Khadi gaadi me cooling kam"
+    ],
+    "possible_causes": [
+      "Gas leak",
+      "Compressor fault",
+      "Condenser jam ya fan band",
+      "Cabin filter jam"
+    ],
+    "diagnostic_steps": [
+      {
+        "step": 1,
+        "title": "Hawa ka flow",
+        "detail": "Blower aur cabin filter dekho.",
+        "outcomes": [
+          "Theek",
+          "Kam"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "Compressor aur fan",
+        "detail": "AC chalu karke compressor aur condenser fan dekho.",
+        "outcomes": [
+          "Chalte hain",
+          "Band"
+        ]
+      }
+    ],
+    "check_flow": [
+      {
+        "step": 1,
+        "sawal": "Vent se hawa kam aa rahi hai?",
+        "haan": {
+          "action": "Cabin filter saaf karo ya badlo, blower test karo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Compressor aur fan check karo.",
+          "next": 2
+        }
+      },
+      {
+        "step": 2,
+        "sawal": "Compressor aur fan chal rahe hain?",
+        "haan": {
+          "action": "Condenser saaf karo, gas pressure aur leak test karao. Leak theek karke hi gas bharo.",
+          "next": null
+        },
+        "nahi": {
+          "action": "Fuse, relay, wiring aur pressure sensor test karo.",
+          "next": null
+        }
+      }
+    ],
+    "solutions_reference": [
+      "Pehle test se kharabi confirm karo, phir part badlo.",
+      "Company ke service manual ka tareeka follow karo.",
+      "Repair ke baad dobara jaanch karo."
+    ],
+    "tools_required": [
+      "AC gauge",
+      "Leak detector"
+    ],
+    "safety_notes": [
+      "AC gas ka kaam trained technician kare."
+    ],
+    "related_codes": [],
+    "related_diagrams": [],
+    "compatibility": [],
+    "verified": false,
+    "sources": []
+  }
+]
